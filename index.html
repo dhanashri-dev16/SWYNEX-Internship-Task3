@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Weather Dashboard</title>
+
+  <!-- Content Security Policy: the browser only allows our own files and the two Open-Meteo APIs -->
+  <meta http-equiv="Content-Security-Policy"
+        content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' data:; connect-src https://geocoding-api.open-meteo.com https://api.open-meteo.com; base-uri 'none'; form-action 'none'" />
+  <!-- Don't leak the page URL to other sites -->
+  <meta name="referrer" content="no-referrer" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <header class="header">
+    <h1>🌤️ Weather Dashboard</h1>
+    <p>Live weather and 7-day forecast powered by the Open-Meteo public API</p>
+  </header>
+
+  <main class="container">
+    <form id="search-form" class="search" autocomplete="off">
+      <div class="search-box">
+        <input id="city" type="search" placeholder="Search for a city (e.g. Pune, London, Tokyo)" aria-label="City name" required minlength="2" maxlength="100" />
+        <ul id="suggestions" class="suggestions" hidden></ul>
+      </div>
+      <button type="submit" class="btn primary">Search</button>
+      <button type="button" id="locate" class="btn" title="Use my location">📍 My location</button>
+      <button type="button" id="unit" class="btn" aria-label="Toggle units">°C</button>
+    </form>
+
+    <div id="recent" class="recent" hidden></div>
+
+    <!-- Loading -->
+    <div id="loading" class="loading" hidden>
+      <div class="skeleton big"></div>
+      <div class="skeleton-row">
+        <div class="skeleton"></div><div class="skeleton"></div><div class="skeleton"></div><div class="skeleton"></div>
+      </div>
+      <div class="skeleton wide"></div>
+    </div>
+
+    <!-- Error -->
+    <div id="error" class="error" hidden>
+      <p id="error-message">Something went wrong.</p>
+      <button id="retry" class="btn primary">Try again</button>
+    </div>
+
+    <!-- Dashboard -->
+    <div id="dashboard" hidden>
+      <section class="current card">
+        <div class="current-main">
+          <div>
+            <h2 id="place"></h2>
+            <p id="updated" class="muted"></p>
+            <div class="temp-row">
+              <span id="icon" class="big-icon"></span>
+              <span id="temp" class="big-temp"></span>
+            </div>
+            <p id="condition" class="condition"></p>
+          </div>
+          <div class="stats">
+            <div class="stat"><span class="muted">Feels like</span><strong id="feels"></strong></div>
+            <div class="stat"><span class="muted">Humidity</span><strong id="humidity"></strong></div>
+            <div class="stat"><span class="muted">Wind</span><strong id="wind"></strong></div>
+            <div class="stat"><span class="muted">Sunrise</span><strong id="sunrise"></strong></div>
+            <div class="stat"><span class="muted">Sunset</span><strong id="sunset"></strong></div>
+            <div class="stat"><span class="muted">Rain chance</span><strong id="rain"></strong></div>
+          </div>
+        </div>
+      </section>
+
+      <section class="card">
+        <h3>Next 24 hours</h3>
+        <div class="chart-wrap"><svg id="chart" role="img" aria-label="Hourly temperature chart"></svg></div>
+        <div id="hourly" class="hourly"></div>
+      </section>
+
+      <section class="card">
+        <h3>7-day forecast</h3>
+        <div id="daily" class="daily"></div>
+      </section>
+    </div>
+  </main>
+
+  <footer class="footer">
+    Data from <a href="https://open-meteo.com" target="_blank" rel="noopener">Open-Meteo</a> (no API key required)
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
